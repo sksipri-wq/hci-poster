@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI Lab at FI MU – AR</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #f4f4f6; color: #1a1a1a; }
+    header { position: absolute; top: 0; left: 0; right: 0; z-index: 2; text-align: center; padding: 14px 12px 0; pointer-events: none; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; font-size: 0.95rem; color: #555; }
+    model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+    .ar-btn {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      background: #0000dc; color: #fff; border: 0; border-radius: 999px;
+      padding: 14px 26px; font-size: 1.05rem; font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    }
+    .hint { position: absolute; bottom: 90px; width: 100%; text-align: center; font-size: 0.85rem; color: #666; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HCI Lab at FI MU</h1>
+    <p>Drag to rotate · tap the button to place it on your table</p>
+  </header>
+
+  <model-viewer
+    src="model.glb"
+    alt="3D model"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    ar-placement="floor"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-btn">View in AR</button>
+    <div slot="ar-button-fallback" class="hint" style="display:none"></div>
+  </model-viewer>
+  <footer style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:0.7rem;color:#888">
+    3D model: <a href="https://sketchfab.com/3d-models/cc0-red-cup-4afa0cdde045417ab31f98ae7745b039" style="color:#888">“Red Cup”</a> by plaggy, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:#888">CC BY 4.0</a>
+  </footer>
+</body>
+</html>
